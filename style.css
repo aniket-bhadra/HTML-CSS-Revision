@@ -1,0 +1,41 @@
+/* Basic reset */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body {
+   font-family: Arial, sans-serif;
+}
+
+nav ul {
+   list-style-type: none;
+   display: flex;
+   gap: 20px;
+}
+
+nav a {
+   text-decoration: none;
+   color: #333;
+   position: relative;
+}
+
+nav a::after {
+   content: "";
+   position: absolute;
+   width: 0;
+   height: 2px;
+   background-color: #007bff;
+   left: 0;
+   bottom: -5px;
+   transition: width 0.3s;
+}
+
+nav a:hover::after {
+   width: 100%;
+}
+
+/* here `nav a::after :hover` will not work because `nav a::after:hover` **does not work** because `::after` is not an interactive element; `hover` applies only to real elements.  
+
+`nav a:hover::after` **works** because `hover` is applied to `<a>`, which is interactive, and then `::after` inherits the effect. */
