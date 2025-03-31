@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+}
+.container {
+  border: 2px solid black;
+  padding: 0;
+  display: flex;
+}
+
+.item {
+  color: white;
+  text-align: center;
+  margin-right: 10px;
+  flex-basis: 0;
+  flex-grow: 1;
+}
+
+.item1 {
+  background-color: red;
+  flex-basis: 800px;
+  flex-grow: 0;
+  flex-shrink: 0;
+
+}
+.item2 {
+  background-color: blue;
+}
+.item3 {
+  background-color: green;
+}
+.item4 {
+}

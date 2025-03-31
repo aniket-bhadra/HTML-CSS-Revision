@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Grid Test</title>
+  <style>
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(5,100px);
+      grid-auto-rows: 100px;
+      max-width: 900px;
+      height: 400px;
+      border: 2px solid black;
+      gap: 10px;
+      /* align-content: center; */
+    }
+    .grid-item {
+      background: lightblue;
+      border: 2px solid red;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .special {
+      background: yellow;
+      align-self: start;
+      justify-self: end;
+    }
+  </style>
+</head>
+<body>
+
+  <label>Justify Content: 
+    <select id="justifyContent">
+      <option value="start">Start</option>
+      <option value="center">Center</option>
+      <option value="end">End</option>
+      <option value="space-between">Space Between</option>
+      <option value="space-around">Space Around</option>
+      <option value="space-evenly">Space Evenly</option>
+    </select>
+  </label>
+
+  <label>Align Content: 
+    <select id="alignContent">
+      <option value="start">Start</option>
+      <option value="center">Center</option>
+      <option value="end">End</option>
+      <option value="space-between">Space Between</option>
+      <option value="space-around">Space Around</option>
+      <option value="space-evenly">Space Evenly</option>
+    </select>
+  </label>
+
+  <label>Justify Self (on special item): 
+    <select id="justifySelf">
+       <option value="start">Start</option>
+       <option value="center">Center</option>
+      <option value="end">End</option>
+      <option value="stretch">Stretch</option>
+    </select>
+  </label>
+
+  <label>Align Self (on special item): 
+    <select id="alignSelf">
+      <option value="start">Start</option>
+      <option value="center">Center</option>
+      <option value="end">End</option>
+      <option value="stretch">Stretch</option>
+    </select>
+  </label>
+
+  <div class="grid-container">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item special">5</div>
+    <div class="grid-item">6</div>
+    <div class="grid-item">7</div>
+    <div class="grid-item">8</div>
+    <div class="grid-item">9</div>
+  </div>
+
+  <script>
+    const gridContainer = document.querySelector(".grid-container");
+    const specialItem = document.querySelector(".special");
+
+    document.getElementById("justifyContent").addEventListener("change", function() {
+      gridContainer.style.justifyContent = this.value;
+    });
+
+    document.getElementById("alignContent").addEventListener("change", function() {
+      gridContainer.style.alignContent = this.value;
+    });
+
+    document.getElementById("justifySelf").addEventListener("change", function() {
+      specialItem.style.justifySelf = this.value;
+    });
+
+    document.getElementById("alignSelf").addEventListener("change", function() {
+      specialItem.style.alignSelf = this.value;
+    });
+  </script>
+
+</body>
+</html>

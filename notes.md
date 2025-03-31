@@ -36,11 +36,11 @@ p::first-letter {
 }
 
 h1::before {
-  content: url(smiless.gif);
+  content: url(car.gif);
 }
 
 h1::after {
-  content: url(smiless.gif);
+  content: url(car.gif);
 }
 
  <!-- Inserts content before/after an element.  -->
